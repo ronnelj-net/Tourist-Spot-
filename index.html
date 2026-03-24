@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tourist Spot Website</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+<div class="header-container">
+    <h1>Tourist Spot Site</h1>
+</div>
+<p>Relax with stunning views</p>
+
+<h2>Select a Spot</h2>
+<div class="gallery">
+    <div class="photo" id="pic-1500" onclick="selectSpot('1500', 'Senote Sea of Clouds', 'Stunning clouds above the mountains')">
+        <img src="149550674_265974388256642_8099452295846770887_n.jpg" width="150">
+        <p>Senote Sea of Clouds</p>
+    </div>
+    <div class="photo" id="pic-800" onclick="selectSpot('800', 'Hoyohoy View Deck', 'Breathtaking panoramic view')">
+        <img src="0HJ6712000iqyxyaw78E1_W_750_0_Q70.webp" width="150">
+        <p>Hoyohoy View Deck</p>
+    </div>
+    <div class="photo" id="pic-2500" onclick="selectSpot('2500', 'Dahilayan Adventure Park', 'Thrilling rides for all ages')">
+        <img src="images.jpg" width="150">
+        <p>Dahilayan Adventure Park</p>
+    </div>
+    <div class="photo" id="pic-1200" onclick="selectSpot('1200', 'Chocolate Hills', 'Famous hills with scenic views')">
+        <img src="100710000000okdwqB93A_W_750_0_Q70.webp" width="150">
+        <p>Chocolate Hills</p>
+    </div>
+    <div class="photo" id="pic-1300" onclick="selectSpot('1300', 'Davao Eden Nature Park', 'Nature park with waterfalls & trails')">
+        <img src="58.jpg" width="150">
+        <p>Davao Eden Nature Park</p>
+    </div>
+</div>
+
+<h2>Book Now</h2>
+<form id="bookingForm">
+    Name:
+    <br><input type="text" id="name" required><br>
+
+    Description:
+    <br><textarea id="description" rows="2" placeholder="Optional description"></textarea><br>
+
+    Select Spot:
+    <br><select id="spot" required onchange="calc()">
+        <option value="0">--Choose--</option>
+        <option value="1500">Senote Sea of Clouds - ₱1,500</option>
+        <option value="800">Hoyohoy View Deck - ₱800</option>
+        <option value="2500">Dahilayan Adventure Park - ₱2,500</option>
+        <option value="1200">Chocolate Hills - ₱1,200</option>
+        <option value="1300">Davao Eden Nature Park - ₱1,300</option>
+    </select><br>
+
+    Date:
+    <br><input type="date" id="date" required><br>
+
+    Time Slot:
+    <br>
+    <select id="timeSlot" required>
+        <option value="Morning">Morning (9:00 AM - 12:00 PM)</option>
+        <option value="Afternoon">Afternoon (1:00 PM - 5:00 PM)</option>
+    </select><br>
+
+    Guests:
+    <br>Adult: <input type="number" id="adult" min="0" value="1" required oninput="calc()"><br>
+    Child: <input type="number" id="child" min="0" value="0" required oninput="calc()"><br>
+    Senior: <input type="number" id="senior" min="0" value="0" required oninput="calc()"><br><br>
+
+    <p><strong>Total Amount: ₱<span id="total">0</span></strong></p>
+    <button type="submit">Confirm & Pay</button>
+</form>
+<p id="result"></p>
+
+<script>
+  
+    const tierRates = {
+        adult: 1,
+        child: 0.5,
+        senior: 0.7
+    };
+
+    function selectSpot(price, name, desc) {
+        document.getElementById('spot').value = price;
+        document.getElementById('description').value = desc;
+        calc();
+    }
+
+    function calc() {
+        const price = parseFloat(document.getElementById('spot').value) || 0;
+        const adult = parseInt(document.getElementById('adult').value) || 0;
+        const child = parseInt(document.getElementById('child').value) || 0;
+        const senior = parseInt(document.getElementById('senior').value) || 0;
+
+        const total = (adult * price * tierRates.adult) +
+                      (child * price * tierRates.child) +
+                      (senior * price * tierRates.senior);
+
+        document.getElementById('total').innerText = total.toFixed(2);
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const spot = document.getElementById('spot').options[document.getElementById('spot').selectedIndex].text;
+        const date = document.getElementById('date').value;
+        const time = document.getElementById('timeSlot').value;
+        const total = document.getElementById('total').innerText;
+
+        document.getElementById('result').innerHTML = `<strong>Booking Confirmed!</strong><br>
+            Name: ${name}<br>
+            Spot: ${spot}<br>
+            Date: ${date}<br>
+            Time Slot: ${time}<br>
+            Total: ₱${total}`;
+    });
+</script>
+</body>
+</html>
